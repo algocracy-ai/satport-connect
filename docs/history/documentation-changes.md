@@ -15,3 +15,7 @@ The [connection guide](../../README.md) now covers the public Agent Card and two
 ## 2026-12-29 · Three more clients
 
 The [guide](../../README.md) adds OpenCode v2 setup and optional configuration examples for [Hermes Agent](../../examples/hermes.yaml) and [goose](../../examples/goose.yaml). The Hermes example selects only search and quote. The guide distinguishes the website skill from the skill in this repository. The existing manifests, skill, server URL and plugin version are unchanged.
+
+## 2026-12-29 · Document conversion
+
+The [guide](../../README.md) now links to the dedicated MarkItDown connection and the browser editor. Satport Connect still installs a single server for discovery, price checks and data checks. Document conversion requires a separate user choice.

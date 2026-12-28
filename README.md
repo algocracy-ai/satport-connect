@@ -83,6 +83,8 @@ The standalone skill can read the [public catalog](https://satport.app/api/servi
 
 [Examples in nine languages](examples/tasks.md) show how an agent can select a short search term locally. For new tasks, request the current catalog with `search_services({})`. Use the returned service ID for the quote.
 
+**Convert a document to Markdown.** For a text PDF, DOCX or PPTX, use the [separate MarkItDown connection for Claude](https://satport.app/tools/markitdown/claude) or [open the free web editor](https://satport.app/tools/markitdown). In Claude, ask “Open the MarkItDown editor” and choose the file there. Keep file contents, paths and URLs out of tool arguments. Satport Connect does not install or change that separate connector.
+
 > Find a service that can extract a table from a text PDF and check its total. Show the sample and the current price. Do not upload my file or pay.
 
 > 공개 npm 패키지의 버전이 오래됐는지 확인할 도구를 찾아줘. 패키지 이름은 보내지 말고 예시와 현재 가격만 보여줘.
