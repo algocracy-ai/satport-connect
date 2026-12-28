@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "id": "satport-quote-example",
+  "method": "SendMessage",
+  "params": {
+    "message": {
+      "messageId": "example-quote-01",
+      "role": "ROLE_USER",
+      "parts": [
+        {
+          "data": {
+            "action": "quote_service",
+            "id": "table-extractor"
+          }
+        }
+      ]
+    }
+  }
+}

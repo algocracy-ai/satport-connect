@@ -97,6 +97,26 @@ curl -fsS https://satport.app/api/mcp \
 
 The first request looks for `table-extractor`. The second retrieves a quote. The third checks three synthetic rows and should report one duplicate and one missing value.
 
+## Connect from another agent
+
+An A2A client can read the [public Agent Card](https://satport.app/.well-known/agent-card.json) and send a structured request to `https://satport.app/a2a`. The following example asks for a way to extract PDF tables and then checks a quote. It sends a generic phrase and a service ID. It does not upload a PDF, start a paid job or send money.
+
+```sh
+curl -fsS https://satport.app/a2a \
+  -H 'A2A-Version: 1.0' \
+  -H 'Content-Type: application/json' \
+  --data-binary @examples/a2a-search.json
+
+curl -fsS https://satport.app/a2a \
+  -H 'A2A-Version: 1.0' \
+  -H 'Content-Type: application/json' \
+  --data-binary @examples/a2a-quote.json
+```
+
+1. Send [the search](examples/a2a-search.json). Look for the part with `data` in `result.message.parts`. Check `tools`, `offers` and `products`. Omit `query` for the live catalog.
+2. Confirm that the service handles the input. For this example, `table-extractor` works with text PDFs. It does not run OCR on scans.
+3. Send [the quote](examples/a2a-quote.json) only for the ID you selected. Read the current price and network from the returned data. For a new request, generate fresh JSON-RPC and message IDs. Stop on an error or a mismatch.
+
 ## Data and payment boundaries
 
 Search terms, quote IDs and data you choose to submit go to Satport. Use short, generic task words. Keep private documents, personal records, tokens and internal package names out of requests. The examples use no personal records or credentials. Read the [privacy notice](https://satport.app/privacy) before checking real data.

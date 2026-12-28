@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "id": "satport-search-example",
+  "method": "SendMessage",
+  "params": {
+    "message": {
+      "messageId": "example-search-01",
+      "role": "ROLE_USER",
+      "parts": [
+        {
+          "data": {
+            "action": "search_services",
+            "query": "PDF table extraction"
+          }
+        }
+      ]
+    }
+  }
+}
