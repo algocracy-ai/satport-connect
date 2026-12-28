@@ -59,6 +59,8 @@ The standalone skill can read the [public catalog](https://satport.app/api/servi
 
 ## Ask for a task
 
+[Examples in nine languages](examples/tasks.md) show how an agent can select a short search term locally. For new tasks, request the current catalog with `search_services({})`. Use the returned service ID for the quote.
+
 > Find a service that can extract a table from a text PDF and check its total. Show the sample and the current price. Do not upload my file or pay.
 
 > 공개 npm 패키지의 버전이 오래됐는지 확인할 도구를 찾아줘. 패키지 이름은 보내지 말고 예시와 현재 가격만 보여줘.
