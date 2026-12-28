@@ -1,0 +1,104 @@
+# Satport Connect
+
+Find an API for a task, inspect a sample and check the current price before sharing any input. Satport's remote [MCP server](https://satport.app/connect) provides free discovery, quotes and CSV or JSON checks. Paid reports use separate HTTP endpoints. This connector cannot place an order or send money.
+
+**Try it in your browser** — [find PDF table tools](https://satport.app/api/services?q=PDF%20table%20extraction) · [see a sample result](https://satport.app/api/products/table-extractor/example) · [browse the live catalog](https://satport.app/api/services)
+
+## Connect once
+
+Choose one installation method. The remote server uses Streamable HTTP at `https://satport.app/api/mcp`. No key or wallet is required to search, read examples or request quotes.
+
+| Client | Setup |
+| --- | --- |
+| Codex CLI | `codex mcp add satport --url https://satport.app/api/mcp` or use the plugin below |
+| Claude Code | `claude mcp add --transport http satport https://satport.app/api/mcp` or use the plugin below |
+| Gemini CLI | `gemini extensions install https://github.com/algocracy-ai/satport-connect` |
+| VS Code | Merge [this example](examples/vscode.json) into `.vscode/mcp.json` |
+| Cursor or a compatible editor | Merge [the server entry](examples/cursor.json) into `.cursor/mcp.json` |
+| Other MCP clients | Add a remote HTTP server with the URL above. Review the server's tools before enabling it. |
+
+### Use the skill and MCP together
+
+Review the [skill](skills/satport/SKILL.md) and the [connection settings](mcp.json) first. These commands add Satport's own plugin source. An installation from this repository does not require an entry in a host's public directory.
+
+**Codex CLI**
+
+```sh
+codex plugin marketplace add algocracy-ai/satport-connect
+codex plugin add satport-connect@satport
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add algocracy-ai/satport-connect
+claude plugin install satport-connect@satport
+```
+
+Restart your client if needed. If it already has a Satport server, use a single configuration to avoid duplicate tools.
+
+### OpenClaw and Antigravity
+
+Clone this repository and inspect the skill and connection files before installing. OpenClaw can load the local directory as a bundle with one skill and one MCP server. Confirm only the capabilities you have reviewed.
+
+```sh
+git clone https://github.com/algocracy-ai/satport-connect.git
+openclaw plugins install ./satport-connect
+openclaw plugins inspect satport-connect
+```
+
+For Antigravity, run `agy plugin validate ./satport-connect --strict` on the clone. The package includes [mcp_config.json](mcp_config.json) for clients that use the native configuration format.
+
+### Use just the skill
+
+```sh
+npx skills add algocracy-ai/satport-connect --skill satport
+```
+
+The standalone skill can read the [public catalog](https://satport.app/api/services) over HTTPS. For live MCP quotes, connect the server too. For clients using the Agent Plugins format, the repository root contains [plugin.json](plugin.json), [mcp.json](mcp.json) and one [skill](skills/satport/SKILL.md).
+
+## Ask for a task
+
+> Find a service that can extract a table from a text PDF and check its total. Show the sample and the current price. Do not upload my file or pay.
+
+> 공개 npm 패키지의 버전이 오래됐는지 확인할 도구를 찾아줘. 패키지 이름은 보내지 말고 예시와 현재 가격만 보여줘.
+
+| Task | What to check | Free example | MCP requests |
+| --- | --- | --- | --- |
+| [DataCheck Pro](https://satport.app/services/satport-data-audit) | Duplicate rows, missing cells and mixed column types in CSV or flat JSON | [Sample](https://satport.app/api/data-check/example) | [English, Korean and quote](examples/satport-data-audit.json) |
+| [Table Extractor](https://satport.app/services/table-extractor) | Text PDF tables, page references and totals. Scans need OCR first. | [Sample](https://satport.app/api/products/table-extractor/example) | [English, Korean and quote](examples/table-extractor.json) |
+| [Web Evidence](https://satport.app/services/web-evidence) | Paragraphs and tables from a public static page with source locations | [Sample](https://satport.app/api/products/web-evidence/example) | [English, Korean and quote](examples/web-evidence.json) |
+| [Dependency Watch](https://satport.app/services/dependency-watch) | Public npm and PyPI package versions, published fixes and Node.js support dates | [Sample](https://satport.app/api/products/dependency-watch/example) | [English, Korean and quote](examples/dependency-watch.json) |
+
+Each example file groups three individual JSON-RPC requests. Send one request at a time. The service list can grow. Use `search_services` with `{}` and read `tools`, `offers` and `products`. Follow `nextOffset` if provided. Pass the ID of the matching entry to `quote_service` for current terms. DataCheck Pro uses `satport-data-audit`. The free checker uses `data-check`.
+
+## Test without a wallet
+
+From a local copy of the repository, run one of these requests. They use the public HTTP transport directly.
+
+```sh
+curl -fsS https://satport.app/api/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  --data-binary @examples/search.json
+
+curl -fsS https://satport.app/api/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  --data-binary @examples/quote.json
+
+curl -fsS https://satport.app/api/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  --data-binary @examples/free-check.json
+```
+
+The first request looks for `table-extractor`. The second retrieves a quote. The third checks three synthetic rows and should report one duplicate and one missing value.
+
+## Data and payment boundaries
+
+Search terms, quote IDs and data you choose to submit go to Satport. Use short, generic task words. Keep private documents, personal records, tokens and internal package names out of requests. The examples use no personal records or credentials. Read the [privacy notice](https://satport.app/privacy) before checking real data.
+
+`check_data` checks up to 25 rows for free. `preview_data_check` returns counts for up to 250 rows. Both accept at most 32 columns and 6,000 characters. A free sample illustrates a report and a quote reports terms. Neither confirms a purchase. Paid services publish their own payment terms, including Base USDC via x402 and Bitcoin Lightning for DataCheck Pro.
+
+To disconnect, remove the Satport entry or plugin in the client that installed it. Remove the standalone skill separately if you installed it. [Server guide](https://satport.app/connect) · [API reference](https://satport.app/openapi.json) · [Agent documentation](https://satport.app/llms.txt)

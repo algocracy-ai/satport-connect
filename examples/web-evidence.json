@@ -1,0 +1,35 @@
+{
+  "search": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "search_services",
+      "arguments": {
+        "query": "web citations"
+      }
+    }
+  },
+  "searchKo": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "name": "search_services",
+      "arguments": {
+        "query": "웹 인용"
+      }
+    }
+  },
+  "quote": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+      "name": "quote_service",
+      "arguments": {
+        "id": "web-evidence"
+      }
+    }
+  }
+}

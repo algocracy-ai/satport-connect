@@ -1,0 +1,10 @@
+{
+  "name": "satport-connect",
+  "version": "0.1.0",
+  "description": "Find APIs for CSV and JSON validation, PDF tables, web citations and npm or PyPI version checks. Get a live quote without uploading files or paying.",
+  "mcpServers": {
+    "satport": {
+      "httpUrl": "https://satport.app/api/mcp"
+    }
+  }
+}

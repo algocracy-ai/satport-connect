@@ -1,0 +1,20 @@
+{
+  "name": "satport",
+  "interface": {
+    "displayName": "Satport"
+  },
+  "plugins": [
+    {
+      "name": "satport-connect",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "satport": {
+      "type": "http",
+      "url": "https://satport.app/api/mcp"
+    }
+  }
+}

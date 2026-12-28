@@ -1,0 +1,2 @@
+[mcp_servers.satport]
+url = "https://satport.app/api/mcp"
