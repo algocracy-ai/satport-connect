@@ -11,3 +11,7 @@ The [skill](../../skills/satport/SKILL.md) now explains how to select a short, p
 ## 2026-12-29 · A2A examples
 
 The [connection guide](../../README.md) now covers the public Agent Card and two A2A 1.0 messages. The [search](../../examples/a2a-search.json) and [quote](../../examples/a2a-quote.json) show the same PDF table task as the MCP examples. The plugin remains at 0.1.1. These examples add no server permissions.
+
+## 2026-12-29 · Three more clients
+
+The [guide](../../README.md) adds OpenCode v2 setup and optional configuration examples for [Hermes Agent](../../examples/hermes.yaml) and [goose](../../examples/goose.yaml). The Hermes example selects only search and quote. The guide distinguishes the website skill from the skill in this repository. The existing manifests, skill, server URL and plugin version are unchanged.

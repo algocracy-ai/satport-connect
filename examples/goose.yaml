@@ -1,0 +1,6 @@
+extensions:
+  satport:
+    name: satport
+    type: streamable_http
+    uri: https://satport.app/api/mcp
+    enabled: true

@@ -15,6 +15,9 @@ Choose one installation method. The remote server uses Streamable HTTP at `https
 | Gemini CLI | `gemini extensions install https://github.com/algocracy-ai/satport-connect` |
 | VS Code | Merge [this example](examples/vscode.json) into `.vscode/mcp.json` |
 | Cursor or a compatible editor | Merge [the server entry](examples/cursor.json) into `.cursor/mcp.json` |
+| Hermes Agent | Merge the [search and quote settings](examples/hermes.yaml) into `~/.hermes/config.yaml` |
+| OpenCode v2 | In your project, run `opencode mcp add satport --url https://satport.app/api/mcp` |
+| goose | Merge the [remote extension](examples/goose.yaml) into the config file shown by `goose info` |
 | Other MCP clients | Add a remote HTTP server with the URL above. Review the server's tools before enabling it. |
 
 ### Use the skill and MCP together
@@ -48,6 +51,25 @@ openclaw plugins inspect satport-connect
 ```
 
 For Antigravity, run `agy plugin validate ./satport-connect --strict` on the clone. The package includes [mcp_config.json](mcp_config.json) for clients that use the native configuration format.
+
+### Hermes Agent
+
+The [Hermes example](examples/hermes.yaml) enables only `search_services` and `quote_service`. Merge the entry under `mcp_servers` without replacing your existing settings. Run `hermes mcp test satport` to see the four tools offered by the server, then `hermes mcp list` to verify that two are selected. Reload MCP or start a new session.
+
+For optional task matching, review the [repository skill](skills/satport/SKILL.md) before installing it from GitHub.
+
+```sh
+hermes skills install algocracy-ai/satport-connect/skills/satport
+hermes skills list
+```
+
+Check the source before installing. The separate skill distributed by the Satport website also uses the name `satport` and includes instructions for authorized purchases. Choose one. This repository's skill stops at discovery, samples, free checks or quotes, subject to the tools you enable.
+
+### OpenCode v2 and goose
+
+In OpenCode v2, run `opencode mcp list` in the same project after adding the server. If the first list is empty, let the connection start and check again before adding another entry. In goose, keep any existing entries under `extensions` and check the Streamable HTTP URL before enabling Satport. Skip the YAML example if you have already imported this server through the MCP Registry.
+
+Both clients can read a project skill. To add it, copy [SKILL.md](skills/satport/SKILL.md) into `.agents/skills/satport/SKILL.md` in your project after checking for an existing copy. In goose, verify it with `goose skills list`. A skill supplies instructions. Configure the remote server separately for MCP tools.
 
 ### Use just the skill
 

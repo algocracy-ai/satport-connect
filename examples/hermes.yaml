@@ -1,0 +1,5 @@
+mcp_servers:
+  satport:
+    url: "https://satport.app/api/mcp"
+    tools:
+      include: [search_services, quote_service]
