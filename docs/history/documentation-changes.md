@@ -27,3 +27,7 @@ Earlier examples read tools, offers and products. The current catalog also retur
 ## 2026-12-29 · Cursor setup and tool reference
 
 The [guide](../../README.md) now shows the [Cursor and Grok Build Agents Window configuration](../../examples/cursor.json) inline so readers can check the server URL before copying it. A new table describes the four MCP tools. The search example shows how to retry an empty result with a short task phrase while keeping personal details out of the query. The installation files and the skill are unchanged.
+
+## 2026-12-29 · 0.2.0
+
+The skill previously stopped at a listing even for connected independent APIs. The remote comparison tool now checks current prices with empty requests. The skill can hand a specific approved job to a separate local buyer. No new local program, signing permission or paid tool is installed by this plugin. Updated the README, skill, plugin descriptions, comparison example and Hermes allowlist. Verified the discovery contract and simulated direct payment, same-proof recovery and private attribution with the Satport client and seller kits. See the [buyer guide](https://satport.app/buyer/v1/README.md). The existing remote URLs and other example clients stay unchanged.

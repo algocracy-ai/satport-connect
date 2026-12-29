@@ -5,12 +5,12 @@
     "url": "https://satport.app"
   },
   "metadata": {
-    "description": "Find APIs for CSV and JSON validation, PDF tables, web citations and npm or PyPI version checks. Get a live quote without uploading files or paying."
+    "description": "Find APIs and compare live prices. Search requires no wallet. Independent purchases need a separate local buyer and explicit approval."
   },
   "plugins": [
     {
       "name": "satport-connect",
-      "description": "Find APIs for CSV and JSON validation, PDF tables, web citations and npm or PyPI version checks. Get a live quote without uploading files or paying.",
+      "description": "Find APIs and compare live prices. Search requires no wallet. Independent purchases need a separate local buyer and explicit approval.",
       "source": "./"
     }
   ]

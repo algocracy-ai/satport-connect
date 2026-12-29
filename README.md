@@ -1,6 +1,6 @@
 # Satport Connect
 
-Find an API for a task, inspect a sample and check the current price before sharing any input. Satport's remote [MCP server](https://satport.app/connect) provides free discovery, quotes and CSV or JSON checks. Paid reports use separate HTTP endpoints. This connector cannot place an order or send money.
+Find an API for a task, inspect a sample and check the current price before sharing any input. Satport's remote [MCP server](https://satport.app/connect) provides free discovery, quotes and CSV or JSON checks. Paid reports use separate HTTP endpoints. The remote connector cannot spend money. A separate [local buyer](https://satport.app/buyer/v1/README.md) can pay independent sellers for jobs you approve.
 
 **Try it in your browser** — [find PDF table tools](https://satport.app/api/services?q=PDF%20table%20extraction) · [see a sample result](https://satport.app/api/products/table-extractor/example) · [browse the live catalog](https://satport.app/api/services)
 
@@ -68,7 +68,7 @@ For Antigravity, run `agy plugin validate ./satport-connect --strict` on the clo
 
 ### Hermes Agent
 
-The [Hermes example](examples/hermes.yaml) enables only `search_services` and `quote_service`. Merge the entry under `mcp_servers` without replacing your existing settings. Run `hermes mcp test satport` to see the four tools offered by the server, then `hermes mcp list` to verify that two are selected. Reload MCP or start a new session.
+The [Hermes example](examples/hermes.yaml) enables `search_services`, `quote_service` and `compare_services`. Merge the entry under `mcp_servers` without replacing your existing settings. Run `hermes mcp test satport` to see the available tools, then `hermes mcp list` to verify that three are selected. Reload MCP or start a new session.
 
 For optional task matching, review the [repository skill](skills/satport/SKILL.md) before installing it from GitHub.
 
@@ -77,7 +77,7 @@ hermes skills install algocracy-ai/satport-connect/skills/satport
 hermes skills list
 ```
 
-Check the source before installing. The separate skill distributed by the Satport website also uses the name `satport` and includes instructions for authorized purchases. Choose one. This repository's skill stops at discovery, samples, free checks or quotes, subject to the tools you enable.
+Check the source before installing. The separate skill distributed by the Satport website also uses the name `satport` and includes instructions for authorized purchases. Choose one. Both versions require separate local approval to buy from an independent seller.
 
 ### OpenCode v2 and goose
 
@@ -99,6 +99,7 @@ The standalone skill can read the [public catalog](https://satport.app/api/servi
 | --- | --- |
 | `search_services` | Look up a task or browse the catalog with `{}`. |
 | `quote_service` | Read the current price and payment terms for a priced Satport offer or product. |
+| `compare_services` | Check current Base USDC prices and required fields for up to five connected independent APIs. No order or signature. |
 | `check_data` | Check up to 25 CSV or JSON rows for data quality problems. |
 | `preview_data_check` | Preview counts for up to 250 rows before deciding whether to order a report. |
 
@@ -129,7 +130,15 @@ A single connection can discover new entries. Use `search_services` with a short
 
 For example, if a search for `bank statements` returns `nextOffset: 100`, the next request uses `{"query":"bank statements","offset":100}`. This illustrates pagination. It makes no claim about the availability of a banking service.
 
-An independent [community listing](https://satport.app/sell/guide.md) carries `unverified: true` and `checkout: false`. Give the user its Satport listing link and identify the provider as independent. Keep the external site closed and skip the quote. Listing is free for the provider. The provider sets its own prices and data terms.
+## Buy directly from an independent seller
+
+A [community listing](https://satport.app/sell/guide.md) carries `unverified: true` and `checkout: false`. The provider is independent. Satport does not collect the money or guarantee the result. For a plain link, show the Satport page and stop.
+
+For entries with `paidApi.controlVerified`, replace the placeholder ID in [this example](examples/compare.json) with an ID from search. Call `compare_services` or read `directOffer` from `quote_service`. Satport sends empty requests to check prices. Compare what each API accepts and returns. The optional budget filter cannot authorize spending.
+
+Only the buyer can enable the [local buyer kit](https://satport.app/buyer/v1/README.md). Review the exact input, seller, recipient, USDC price and spending cap on your device. The kit is separate from this connector. It adds no wallet or signing access to the public server. With an approved job and compatible wallet, call `buy_service` on the local connection. It accepts no arguments. The buyer pays the seller directly and receives the seller’s JSON.
+
+A timeout can follow a successful payment. Recover only the original job and proof with `recover_purchase`. Never authorize a second payment to recover a result. Only `delivered` confirms that the local buyer checked the receipt and received a result. A matching receipt helps the seller see which sales passed through Satport. The match does not establish first discovery or accuracy.
 
 ## Test without a wallet
 
@@ -172,7 +181,7 @@ curl -fsS https://satport.app/a2a \
 
 1. Send [the search](examples/a2a-search.json). Look for the part with `data` in `result.message.parts`. Check `tools`, `offers`, `products` and `community` separately. Omit `query` for the live catalog.
 2. Confirm that the service handles the input. For this example, `table-extractor` works with text PDFs. It does not run OCR on scans.
-3. Send [the quote](examples/a2a-quote.json) only for a priced Satport offer or product you selected. Read the current price and network from the returned data. For a new request, generate fresh JSON-RPC and message IDs. Stop on an error or a mismatch.
+3. Send [the quote](examples/a2a-quote.json) for a priced Satport offer, product or connected independent listing. Use `compare_services` for several connected independent listings. Read the current price and network from the returned data. For a new request, generate fresh JSON-RPC and message IDs. Stop on an error or a mismatch.
 
 ## Data and payment boundaries
 

@@ -18,11 +18,11 @@ For example, a user asks “¿Puedo pasar una tabla de un PDF de texto a JSON y 
 }
 ```
 
-Check the match against the user’s input format and limits. If the result is empty or the task is new, [browse the catalog](https://satport.app/api/services) or use `search_services` with `{}`. Continue through `nextOffset` with the same search terms, even when the current page has no matches. Get a quote only for a priced Satport offer or product.
+Check the match against the user’s input format and limits. If the result is empty or the task is new, [browse the catalog](https://satport.app/api/services) or use `search_services` with `{}`. Continue through `nextOffset` with the same search terms, even when the current page has no matches. Check Satport prices with `quote_service`. For connected independent listings, compare live offers with `compare_services`.
 
 ## When a result is an independent listing
 
-Read `community` separately. A `link-` entry with `unverified: true` and `checkout: false` leads to an independent provider. A suitable response might read “I found an independent listing on Satport. I have not verified the provider or its prices. No data has been sent to it.” Include the Satport listing link. Skip the quote and leave the external website closed.
+Read `community` separately. A `link-` entry with `unverified: true` and `checkout: false` leads to an independent provider. A suitable response might read “I found an independent listing on Satport. I have not verified the provider or its prices. No data has been sent to it.” Include the Satport listing link. For a plain link, skip the quote and leave the external website closed. If Satport returns `paidApi.controlVerified`, compare terms using the listing ID. Only a separately approved local buyer can send data or money to an independent seller. See the [buyer guide](https://satport.app/buyer/v1/README.md).
 
 ## CSV and JSON checks
 

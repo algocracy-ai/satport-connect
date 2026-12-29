@@ -1,0 +1,14 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "compare_services",
+    "arguments": {
+      "ids": [
+        "link-0123456789abcdef01234567"
+      ],
+      "budgetUSDC": "0.025"
+    }
+  }
+}

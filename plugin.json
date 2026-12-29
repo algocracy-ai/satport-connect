@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "satport-connect",
-  "version": "0.1.2",
-  "description": "Find APIs for CSV and JSON validation, PDF tables, web citations and npm or PyPI version checks. Get a live quote without uploading files or paying.",
+  "version": "0.2.0",
+  "description": "Find APIs and compare live prices. Search requires no wallet. Independent purchases need a separate local buyer and explicit approval.",
   "author": {
     "name": "Satport",
     "url": "https://satport.app"
