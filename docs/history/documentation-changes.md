@@ -19,3 +19,7 @@ The [guide](../../README.md) adds OpenCode v2 setup and optional configuration e
 ## 2026-12-29 · Document conversion
 
 The [guide](../../README.md) now links to the dedicated MarkItDown connection and the browser editor. Satport Connect still installs a single server for discovery, price checks and data checks. Document conversion requires a separate user choice.
+
+## 2026-12-29 · 0.1.2
+
+Earlier examples read tools, offers and products. The current catalog also returns independent listings in `community`. A local test with 101 synthetic listings found a match only on the second page through HTTP, MCP and A2A. The [skill](../../skills/satport/SKILL.md) and [setup guide](../../README.md) now cover empty pages and separate independent links from priced offers. The [examples](../../examples/tasks.md) show how to describe an unverified link. The server, permissions and payment boundary stay the same.

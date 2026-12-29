@@ -1,6 +1,6 @@
 {
   "name": "satport-connect",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Find APIs for CSV and JSON validation, PDF tables, web citations and npm or PyPI version checks. Get a live quote without uploading files or paying.",
   "author": {
     "name": "Satport",

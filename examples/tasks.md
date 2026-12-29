@@ -18,7 +18,11 @@ For example, a user asks “¿Puedo pasar una tabla de un PDF de texto a JSON y 
 }
 ```
 
-Check the match against the user’s input format and limits. If the result is empty or the task is new, [browse the catalog](https://satport.app/api/services) or use `search_services` with `{}`. Use `nextOffset` to request another page. Get a quote with the ID returned by the live search. A quote leaves the user free to decide whether to proceed.
+Check the match against the user’s input format and limits. If the result is empty or the task is new, [browse the catalog](https://satport.app/api/services) or use `search_services` with `{}`. Continue through `nextOffset` with the same search terms, even when the current page has no matches. Get a quote only for a priced Satport offer or product.
+
+## When a result is an independent listing
+
+Read `community` separately. A `link-` entry with `unverified: true` and `checkout: false` leads to an independent provider. A suitable response might read “I found an independent listing on Satport. I have not verified the provider or its prices. No data has been sent to it.” Include the Satport listing link. Skip the quote and leave the external website closed.
 
 ## CSV and JSON checks
 
@@ -94,4 +98,4 @@ For Python packages try `PyPI package versions`. This task uses public package v
 
 ## Report the result
 
-Reply in the user’s language with the service, seller, relevant limits, a public example and the current price and currency. Explain any mismatch before suggesting a service. This connector stops before any purchase.
+Reply in the user’s language. For a priced Satport offer, include the service, seller, relevant limits, a public example and the current price and currency. Explain any mismatch before suggesting a service. This connector stops before any purchase.

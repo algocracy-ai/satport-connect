@@ -81,7 +81,7 @@ The standalone skill can read the [public catalog](https://satport.app/api/servi
 
 ## Ask for a task
 
-[Examples in nine languages](examples/tasks.md) show how an agent can select a short search term locally. For new tasks, request the current catalog with `search_services({})`. Use the returned service ID for the quote.
+[Examples in nine languages](examples/tasks.md) show how an agent can select a short search term locally. For new tasks, request the current catalog with `search_services({})`. Use the current ID and seller to check the terms of a priced offer.
 
 **Convert a document to Markdown.** For a text PDF, DOCX or PPTX, use the [separate MarkItDown connection for Claude](https://satport.app/tools/markitdown/claude) or [open the free web editor](https://satport.app/tools/markitdown). In Claude, ask “Open the MarkItDown editor” and choose the file there. Keep file contents, paths and URLs out of tool arguments. Satport Connect does not install or change that separate connector.
 
@@ -96,7 +96,15 @@ The standalone skill can read the [public catalog](https://satport.app/api/servi
 | [Web Evidence](https://satport.app/services/web-evidence) | Paragraphs and tables from a public static page with source locations | [Sample](https://satport.app/api/products/web-evidence/example) | [English, Korean and quote](examples/web-evidence.json) |
 | [Dependency Watch](https://satport.app/services/dependency-watch) | Public npm and PyPI package versions, published fixes and Node.js support dates | [Sample](https://satport.app/api/products/dependency-watch/example) | [English, Korean and quote](examples/dependency-watch.json) |
 
-Each example file groups three individual JSON-RPC requests. Send one request at a time. The service list can grow. Use `search_services` with `{}` and read `tools`, `offers` and `products`. Follow `nextOffset` if provided. Pass the ID of the matching entry to `quote_service` for current terms. DataCheck Pro uses `satport-data-audit`. The free checker uses `data-check`.
+Each example file groups three individual JSON-RPC requests. Send one request at a time. For priced entries in `offers` or `products`, pass the matching ID to `quote_service` for current terms. DataCheck Pro uses `satport-data-audit`. The free checker uses `data-check`.
+
+### Finding a service someone else built
+
+A single connection can discover new entries. Use `search_services` with a short public phrase. Check `tools`, `offers`, `products` and `community` separately. If a page has no match and returns `nextOffset`, keep the query and pass that value as `offset`. An empty first page can have a next page.
+
+For example, if a search for `bank statements` returns `nextOffset: 100`, the next request uses `{"query":"bank statements","offset":100}`. This illustrates pagination. It makes no claim about the availability of a banking service.
+
+An independent [community listing](https://satport.app/sell/guide.md) carries `unverified: true` and `checkout: false`. Give the user its Satport listing link and identify the provider as independent. Keep the external site closed and skip the quote. Listing is free for the provider. The provider sets its own prices and data terms.
 
 ## Test without a wallet
 
@@ -137,9 +145,9 @@ curl -fsS https://satport.app/a2a \
   --data-binary @examples/a2a-quote.json
 ```
 
-1. Send [the search](examples/a2a-search.json). Look for the part with `data` in `result.message.parts`. Check `tools`, `offers` and `products`. Omit `query` for the live catalog.
+1. Send [the search](examples/a2a-search.json). Look for the part with `data` in `result.message.parts`. Check `tools`, `offers`, `products` and `community` separately. Omit `query` for the live catalog.
 2. Confirm that the service handles the input. For this example, `table-extractor` works with text PDFs. It does not run OCR on scans.
-3. Send [the quote](examples/a2a-quote.json) only for the ID you selected. Read the current price and network from the returned data. For a new request, generate fresh JSON-RPC and message IDs. Stop on an error or a mismatch.
+3. Send [the quote](examples/a2a-quote.json) only for a priced Satport offer or product you selected. Read the current price and network from the returned data. For a new request, generate fresh JSON-RPC and message IDs. Stop on an error or a mismatch.
 
 ## Data and payment boundaries
 
