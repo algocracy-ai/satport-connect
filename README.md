@@ -14,11 +14,25 @@ Choose one installation method. The remote server uses Streamable HTTP at `https
 | Claude Code | `claude mcp add --transport http satport https://satport.app/api/mcp` or use the plugin below |
 | Gemini CLI | `gemini extensions install https://github.com/algocracy-ai/satport-connect` |
 | VS Code | Merge [this example](examples/vscode.json) into `.vscode/mcp.json` |
-| Cursor or a compatible editor | Merge [the server entry](examples/cursor.json) into `.cursor/mcp.json` |
+| Cursor / Grok Build Agents Window | Merge [the server entry](examples/cursor.json) into `.cursor/mcp.json` |
 | Hermes Agent | Merge the [search and quote settings](examples/hermes.yaml) into `~/.hermes/config.yaml` |
 | OpenCode v2 | In your project, run `opencode mcp add satport --url https://satport.app/api/mcp` |
 | goose | Merge the [remote extension](examples/goose.yaml) into the config file shown by `goose info` |
 | Other MCP clients | Add a remote HTTP server with the URL above. Review the server's tools before enabling it. |
+
+### Cursor and Grok Build Agents Window
+
+For a project-specific connection, open `.cursor/mcp.json`. Use this [configuration](examples/cursor.json) for a new file. If the file already lists servers, add only the `satport` entry inside `mcpServers`. Review the URL and tools before enabling the server.
+
+```json
+{
+  "mcpServers": {
+    "satport": {
+      "url": "https://satport.app/api/mcp"
+    }
+  }
+}
+```
 
 ### Use the skill and MCP together
 
@@ -78,6 +92,17 @@ npx skills add algocracy-ai/satport-connect --skill satport
 ```
 
 The standalone skill can read the [public catalog](https://satport.app/api/services) over HTTPS. For live MCP quotes, connect the server too. For clients using the Agent Plugins format, the repository root contains [plugin.json](plugin.json), [mcp.json](mcp.json) and one [skill](skills/satport/SKILL.md).
+
+## Tools
+
+| Tool | Use it for |
+| --- | --- |
+| `search_services` | Look up a task or browse the catalog with `{}`. |
+| `quote_service` | Read the current price and payment terms for a priced Satport offer or product. |
+| `check_data` | Check up to 25 CSV or JSON rows for data quality problems. |
+| `preview_data_check` | Preview counts for up to 250 rows before deciding whether to order a report. |
+
+If a search in your language returns no match after the last page, identify the task locally and try a short phrase. For example, for `PDF 表 抽出`, try `PDF table extraction`. For public npm packages, try `npm package versions`. Use generic terms. Keep the original message, files and package names on the user's device.
 
 ## Ask for a task
 
